@@ -28,9 +28,8 @@ export function BuyInModal({
         <h2 className="mb-1 text-lg font-bold text-white">
           {rebuy ? "Re-buy chips" : `Take seat ${seatIndex + 1}`}
         </h2>
-        <p className="mb-4 text-sm text-white/70">
-          Minimum {fmtMoney(config.minBuyIn)} ({Math.round(config.minBuyIn / bb)} big blinds) — no
-          maximum, chips are all tracked.
+        <p className="mb-4 text-sm text-white/65">
+          Min {fmtMoney(config.minBuyIn)} ({Math.round(config.minBuyIn / bb)} BB) · uncapped
         </p>
         <div className="mb-2 text-center text-3xl font-bold text-emerald-300 tabular-nums">
           {fmtMoney(amount)}
@@ -56,7 +55,13 @@ export function BuyInModal({
           value={amount}
           min={config.minBuyIn}
           onChange={(e) => setAmount(Number(e.target.value))}
-          className="mb-2 w-full rounded-lg bg-slate-800 px-3 py-2 text-right text-white tabular-nums outline-none ring-1 ring-white/10 focus:ring-emerald-400"
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              const clamped = Math.max(config.minBuyIn, Math.min(MAX_BUYIN, Math.round(amount || 0)));
+              onConfirm(clamped);
+            }
+          }}
+          className="mb-2 min-h-[44px] w-full rounded-lg bg-slate-800 px-3 py-2 text-right text-white tabular-nums outline-none ring-1 ring-white/15 focus:ring-2 focus:ring-emerald-400"
         />
         <div className="mb-4 flex flex-wrap gap-1">
           {[
@@ -77,7 +82,7 @@ export function BuyInModal({
         <div className="flex gap-2">
           <button
             onClick={onCancel}
-            className="flex-1 rounded-lg bg-slate-700 px-4 py-2 font-semibold text-white hover:bg-slate-600"
+            className="min-h-[44px] flex-1 rounded-lg bg-slate-700 px-4 py-2 font-semibold text-white hover:bg-slate-600"
           >
             Cancel
           </button>
@@ -86,7 +91,7 @@ export function BuyInModal({
               const clamped = Math.max(config.minBuyIn, Math.min(MAX_BUYIN, Math.round(amount || 0)));
               onConfirm(clamped);
             }}
-            className="flex-1 rounded-lg bg-emerald-700 px-4 py-2 font-bold text-white hover:bg-emerald-600"
+            className="min-h-[44px] flex-1 rounded-lg bg-emerald-600 px-4 py-2 font-bold text-white hover:bg-emerald-500"
           >
             {rebuy ? "Add chips" : "Sit down"}
           </button>

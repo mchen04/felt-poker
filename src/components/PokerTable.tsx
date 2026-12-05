@@ -1,3 +1,4 @@
+import { memo, useMemo } from "react";
 import type { PublicTableState } from "@common/protocol";
 import { fmtChips } from "@common/money";
 import { PlayingCard } from "./PlayingCard";
@@ -25,7 +26,7 @@ const HERO_CHIP_ABOVE_PX = 105;
 // margin). Used to clamp the hero up so the pod never hangs past the felt rail.
 const HERO_BLOCK_HALF_PX = 80;
 
-export function PokerTable({
+export const PokerTable = memo(function PokerTable({
   state,
   now,
   onSit,
@@ -38,7 +39,10 @@ export function PokerTable({
   localStream?: MediaStream | null;
   remote?: Record<string, MediaStream>;
 }) {
-  const positions = seatPositions(state.config.maxSeats, state.yourSeat);
+  const positions = useMemo(
+    () => seatPositions(state.config.maxSeats, state.yourSeat),
+    [state.config.maxSeats, state.yourSeat]
+  );
   const { ref, fit } = useFitSize();
 
   // Clamp a seat's center inward so its block (pod + cards, wider when a camera
@@ -175,4 +179,4 @@ export function PokerTable({
       </div>
     </div>
   );
-}
+});

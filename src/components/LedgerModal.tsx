@@ -207,7 +207,7 @@ export function LedgerModal({
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`rounded-t-lg px-3 py-2 text-sm font-semibold capitalize ${
+                className={`min-h-[44px] rounded-t-lg px-3.5 py-2 text-sm font-semibold capitalize ${
                   tab === t ? "bg-white/10 text-white" : "text-white/65 hover:text-white"
                 }`}
               >
@@ -250,19 +250,16 @@ export function LedgerModal({
               </table>
               {ledger.length === 0 && <p className="py-6 text-center text-sm text-white/55">No buy-ins yet.</p>}
               <div className="mt-4 flex flex-wrap gap-2">
-                <button onClick={() => downloadLedgerCsv(roomId, ledger)} className="inline-flex items-center gap-1 rounded-md bg-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-600">
-                  <Download size={13} /> Ledger CSV
+                <button onClick={() => downloadLedgerCsv(roomId, ledger)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-slate-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-600">
+                  <Download size={14} /> Ledger CSV
                 </button>
-                <button onClick={() => downloadLogText(roomId, histories, log)} className="inline-flex items-center gap-1 rounded-md bg-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-600">
-                  <Download size={13} /> Full log (text)
+                <button onClick={() => downloadLogText(roomId, histories, log)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-slate-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-600">
+                  <Download size={14} /> Full log (text)
                 </button>
-                <button onClick={() => downloadSessionJson(roomId, ledger, histories)} className="inline-flex items-center gap-1 rounded-md bg-slate-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-600">
-                  <Download size={13} /> Session JSON
+                <button onClick={() => downloadSessionJson(roomId, ledger, histories)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-slate-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-600">
+                  <Download size={14} /> Session JSON
                 </button>
               </div>
-              <p className="mt-2 text-[11px] text-white/55">
-                Everything is uncapped and free to download — the full unedited log, every hand.
-              </p>
             </div>
           ) : tab === "stats" ? (
             <StatsTab stats={stats} />

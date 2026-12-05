@@ -10,6 +10,9 @@ export default defineConfig({
       "@common": path.resolve(__dirname, "common"),
     },
   },
+  build: {
+    target: "es2020",
+  },
   server: {
     port: 5173,
     strictPort: true,

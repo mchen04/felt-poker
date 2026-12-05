@@ -98,9 +98,9 @@ function SeatImpl({
       <button
         onClick={() => onSit(seat.index)}
         aria-label={`Sit in seat ${seat.index + 1}`}
-        className="group flex items-center justify-center w-[76px] h-[34px] rounded-full border border-dashed border-white/10 bg-white/[0.02] text-white/25 transition hover:border-emerald-300/60 hover:bg-emerald-600/20 hover:text-white focus-visible:text-white"
+        className="group flex h-[48px] w-[88px] items-center justify-center rounded-full border border-dashed border-white/25 bg-black/20 text-white/65 transition hover:border-emerald-300/75 hover:bg-emerald-600/25 hover:text-white focus-visible:text-white"
       >
-        <span className="text-[10px] font-semibold uppercase tracking-wide">Sit</span>
+        <span className="text-xs font-bold uppercase tracking-wider">Sit</span>
       </button>
     );
   }

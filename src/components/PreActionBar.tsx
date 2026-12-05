@@ -19,7 +19,7 @@ export function PreActionBar({
 }) {
   const chip = (active: boolean, tone: "rose" | "emerald" | "sky") => {
     const base =
-      "min-h-[40px] flex-1 rounded-lg px-2 text-[13px] font-bold transition active:scale-[.98] ring-1";
+      "min-h-[44px] flex-1 rounded-lg px-2 text-[13px] font-bold transition active:scale-[.98] ring-1";
     if (active) {
       const on = {
         rose: "bg-rose-600 text-white ring-rose-300/40",
