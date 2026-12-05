@@ -90,7 +90,7 @@ export function StatsTab({ stats }: { stats: PlayerStats[] }) {
             <button
               key={v}
               onClick={() => setView(v)}
-              className={`min-h-[36px] rounded-md px-3 py-1.5 capitalize transition ${
+              className={`min-h-[44px] rounded-md px-3 py-1.5 capitalize transition ${
                 view === v ? "bg-emerald-700 text-white" : "text-white/55 hover:text-white"
               }`}
             >
@@ -100,9 +100,9 @@ export function StatsTab({ stats }: { stats: PlayerStats[] }) {
         </div>
         <button
           onClick={() => setShowGlossary((g) => !g)}
-          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30 hover:bg-white/5"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/30 hover:bg-white/5"
         >
-          <span className="text-[13px]">ⓘ</span> {showGlossary ? "Hide key" : "What do these mean?"}
+          <span className="text-[13px]">ⓘ</span> {showGlossary ? "Hide key" : "Glossary"}
         </button>
       </div>
 
@@ -164,10 +164,6 @@ export function StatsTab({ stats }: { stats: PlayerStats[] }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-[11px] text-white/55">
-        Full HUD analytics for everyone — no PLUS subscription, no gate. Hover any column header, or
-        tap "What do these mean?" above, for a plain-English definition.
-      </p>
       {showGlossary && (
         <dl className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 rounded-lg bg-black/30 p-3 text-[12px] sm:grid-cols-2">
           {GLOSSARY.map(([term, def]) => (

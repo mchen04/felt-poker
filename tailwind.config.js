@@ -6,7 +6,7 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
         display: ["Fraunces", "Georgia", "serif"],
-        body: ["'Hanken Grotesk'", "system-ui", "sans-serif"],
+        body: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
       },
       colors: {
         felt: {

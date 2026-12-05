@@ -43,8 +43,8 @@ function ClubInner({ clubId, name }: { clubId: string; name: string }) {
   };
 
   return (
-    <div className="mx-auto min-h-[100dvh] max-w-2xl bg-[#0f1115] px-5 py-8 font-body text-white">
-      <button onClick={() => navigate("/")} className="mb-4 text-sm text-white/50 hover:text-white">
+    <div className="safe-t dock-safe-b mx-auto min-h-[100dvh] max-w-2xl bg-[#0f1115] px-5 py-8 font-body text-white">
+      <button onClick={() => navigate("/")} className="mb-4 inline-flex min-h-[44px] items-center text-sm text-white/60 hover:text-white">
         ← Home
       </button>
 
@@ -69,9 +69,9 @@ function ClubInner({ clubId, name }: { clubId: string; name: string }) {
         </div>
         <button
           onClick={launchGame}
-          className="rounded-full bg-[#f2b138] px-5 py-2.5 font-bold text-[#1a1207] hover:bg-[#ffc24d]"
+          className="min-h-[44px] shrink-0 rounded-full bg-[#f2b138] px-5 py-2.5 font-bold text-[#1a1207] hover:bg-[#ffc24d]"
         >
-          Launch a game →
+          New table →
         </button>
       </div>
 

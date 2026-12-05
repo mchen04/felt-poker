@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import type { ClientMessage, PublicSeat, PublicTableState } from "@common/protocol";
 import { fmtChips } from "@common/money";
 import { ActionBar } from "./ActionBar";
@@ -23,7 +23,7 @@ export type PreAction = "check" | "check-fold" | "call" | "call-any" | "fold";
 const PRIMARY =
   "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-4 text-sm font-bold text-white shadow active:scale-[.98] transition";
 
-export function BottomDock({
+export const BottomDock = memo(function BottomDock({
   state,
   send,
   me,
@@ -33,6 +33,7 @@ export function BottomDock({
   now,
   suppressActionBar = false,
   onRebuy,
+  onQuickSit,
 }: {
   state: PublicTableState;
   send: (m: ClientMessage) => void;
@@ -43,6 +44,7 @@ export function BottomDock({
   now: number;
   suppressActionBar?: boolean;
   onRebuy: () => void;
+  onQuickSit?: () => void;
 }) {
   const inTourney = !!state.tourney?.active;
   // Busted in a cash game: stack is gone AND the hand is over (not mid all-in),
@@ -226,11 +228,18 @@ export function BottomDock({
                 </button>
               )}
 
-              {!me && (
+              {!me && onQuickSit ? (
+                <button
+                  onClick={onQuickSit}
+                  className={`${PRIMARY} bg-emerald-600 px-6 hover:bg-emerald-500`}
+                >
+                  Take a seat
+                </button>
+              ) : !me ? (
                 <span className="rounded-md bg-black/40 px-3 py-2 text-sm text-white/70">
-                  Click an open seat to sit down.
+                  Table is full.
                 </span>
-              )}
+              ) : null}
               {isHost && !state.canStart && !state.handInProgress && me && !busted && (
                 <span className="rounded-md bg-black/40 px-3 py-2 text-sm text-white/60">
                   Need 2+ players to start.
@@ -260,4 +269,4 @@ export function BottomDock({
       </div>
     </div>
   );
-}
+});

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import type { ChatMessage, PublicTableState } from "@common/protocol";
 import { fmtChips } from "@common/money";
 
@@ -6,7 +6,7 @@ function isReaction(text: string): boolean {
   return text.length > 0 && text.length <= 6 && !/[a-z0-9]/i.test(text);
 }
 
-export function FloatingReactions({ chat }: { chat: ChatMessage[] }) {
+export const FloatingReactions = memo(function FloatingReactions({ chat }: { chat: ChatMessage[] }) {
   const [items, setItems] = useState<{ id: number; emoji: string; x: number }[]>([]);
   const seen = useRef<Set<number> | null>(null);
   const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
@@ -47,7 +47,7 @@ export function FloatingReactions({ chat }: { chat: ChatMessage[] }) {
       ))}
     </div>
   );
-}
+});
 
 // A single poker-chip disc: a colored body with a dashed edge ring and a darker
 // inner ring, so it reads as a real chip rather than a flat dot — even at ~14px.
@@ -83,7 +83,7 @@ function PotChipStack() {
 
 export { PotChipStack };
 
-export function BetChips({ amount }: { amount: number }) {
+export const BetChips = memo(function BetChips({ amount }: { amount: number }) {
   if (amount <= 0) return null;
   return (
     <div data-ui="betchip" className="flex items-center gap-1.5 rounded-full bg-black/60 px-2 py-0.5 shadow ring-1 ring-white/10">
@@ -91,9 +91,9 @@ export function BetChips({ amount }: { amount: number }) {
       <span className="text-[12px] font-bold text-white tabular-nums">{fmtChips(amount)}</span>
     </div>
   );
-}
+});
 
-export function ShowdownResultBanner({ state }: { state: PublicTableState }) {
+export const ShowdownResultBanner = memo(function ShowdownResultBanner({ state }: { state: PublicTableState }) {
   const winners = state.seats.filter((s) => s.winner && s.wonAmount > 0);
   const showResult = (state.phase === "showdown" || state.phase === "between") && winners.length > 0;
   if (!showResult) return null;
@@ -110,4 +110,4 @@ export function ShowdownResultBanner({ state }: { state: PublicTableState }) {
       {resultText}
     </div>
   );
-}
+});

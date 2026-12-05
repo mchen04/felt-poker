@@ -1,0 +1,17 @@
+{
+  "name": "Felt — Private Poker",
+  "short_name": "Felt",
+  "description": "Private play-money poker with friends.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a100d",
+  "theme_color": "#1c6149",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -35,7 +35,7 @@ export function MoreSheet({
           <button
             onClick={onClose}
             aria-label="Close menu"
-            className="rounded-md p-1.5 text-white/60 hover:bg-white/10 hover:text-white"
+            className="touch-target flex items-center justify-center rounded-md p-1.5 text-white/60 hover:bg-white/10 hover:text-white"
           >
             <X size={20} />
           </button>

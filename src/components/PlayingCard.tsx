@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { Card } from "@common/cards";
 import { rankChar, SUIT_SYMBOL } from "@common/cards";
 import { usePrefs } from "../lib/prefs";
@@ -19,7 +20,7 @@ const SUIT_COLOR: Record<string, string> = {
   d: "text-blue-600",
 };
 
-export function PlayingCard({
+export const PlayingCard = memo(function PlayingCard({
   card,
   size = "md",
   faceDown = false,
@@ -64,7 +65,7 @@ export function PlayingCard({
       <span className={`${s.suit} ${color} mt-1`}>{SUIT_SYMBOL[card.suit]}</span>
     </div>
   );
-}
+});
 
 export function CardRow({ cards, size = "md", faceDownCount = 0 }: { cards: Card[]; size?: Size; faceDownCount?: number }) {
   return (

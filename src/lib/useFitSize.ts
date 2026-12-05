@@ -61,7 +61,11 @@ export function useFitSize() {
       const effectiveH = base.h + PAD_TOP + PAD_BOTTOM;
       const scale = Math.min(cw / base.w, ch / effectiveH);
       const offsetY = ((PAD_TOP - PAD_BOTTOM) / 2) * scale;
-      setFit({ scale, base, offsetY });
+      setFit((prev) =>
+        prev.scale === scale && prev.base === base && prev.offsetY === offsetY
+          ? prev
+          : { scale, base, offsetY }
+      );
     };
     measure();
     const ro = new ResizeObserver(measure);

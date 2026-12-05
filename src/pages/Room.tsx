@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useRoom } from "../lib/useRoom";
 import { useNow } from "../lib/useNow";
@@ -10,15 +10,16 @@ import { NameGate } from "../components/NameGate";
 import { PokerTable } from "../components/PokerTable";
 import { BottomDock } from "../components/BottomDock";
 import { ActionBar } from "../components/ActionBar";
-import { SidePanel } from "../components/SidePanel";
 import { BuyInModal } from "../components/BuyInModal";
-import { SettingsModal } from "../components/SettingsModal";
-import { LedgerModal } from "../components/LedgerModal";
 import { MoreSheet, type SheetItem } from "../components/MoreSheet";
-import { HelpModal } from "../components/HelpModal";
 import { TourneyBanner, TourneyResults } from "../components/TourneyBanner";
 import { useWebRTC } from "../lib/useWebRTC";
 import { VoiceVideo } from "../components/VoiceVideo";
+
+const SidePanel = lazy(() => import("../components/SidePanel").then((m) => ({ default: m.SidePanel })));
+const SettingsModal = lazy(() => import("../components/SettingsModal").then((m) => ({ default: m.SettingsModal })));
+const LedgerModal = lazy(() => import("../components/LedgerModal").then((m) => ({ default: m.LedgerModal })));
+const HelpModal = lazy(() => import("../components/HelpModal").then((m) => ({ default: m.HelpModal })));
 import {
   Check,
   Copy,
@@ -124,15 +125,11 @@ function useMediaQuery(query: string): boolean {
   );
   useEffect(() => {
     const media = window.matchMedia(query);
-    const onChange = () => setMatches(window.matchMedia(query).matches);
+    const onChange = () => setMatches(media.matches);
     onChange();
     media.addEventListener("change", onChange);
-    window.addEventListener("resize", onChange);
-    const interval = window.setInterval(onChange, 250);
     return () => {
       media.removeEventListener("change", onChange);
-      window.removeEventListener("resize", onChange);
-      window.clearInterval(interval);
     };
   }, [query]);
   return matches;
@@ -175,6 +172,11 @@ function RoomInner({ roomId, name }: { roomId: string; name: string }) {
   }, [openOverlay]);
 
   const onSit = useCallback((i: number) => setOpenOverlay({ type: "sit", seat: i }), []);
+  const onRebuy = useCallback(() => setOpenOverlay({ type: "rebuy" }), []);
+  const firstOpenSeat = state?.seats.find((s) => s.empty)?.index ?? null;
+  const onQuickSit = useCallback(() => {
+    if (firstOpenSeat !== null) setOpenOverlay({ type: "sit", seat: firstOpenSeat });
+  }, [firstOpenSeat]);
 
   // WebRTC voice/video peers = other seated players with mic/cam active. Keep a
   // stable array reference unless the peer set or their media actually changes,
@@ -486,42 +488,36 @@ function RoomInner({ roomId, name }: { roomId: string; name: string }) {
           </div>
 
           {state.seatedCount <= 1 && !state.handInProgress && !state.tourney?.active && !inviteDismissed && (
-            <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 w-[min(88%,20rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white shadow-2xl">
-              {/* header */}
-              <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-                <div className="flex items-center gap-2 text-sm font-bold text-gray-800">
-                  <Timer size={15} className="text-gray-500" />
-                  Waiting for others
+            <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 w-[min(88%,20rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-[#161a18]/95 shadow-2xl ring-1 ring-white/15 backdrop-blur-md">
+              <div className="flex items-center justify-between border-b border-white/10 pl-4 pr-1.5 py-1.5">
+                <div className="flex items-center gap-2 text-sm font-bold text-white">
+                  <Timer size={15} className="text-[#f2b138]" />
+                  Invite friends
                 </div>
                 <button
                   onClick={() => setInviteDismissed(true)}
                   aria-label="Dismiss"
-                  className="pointer-events-auto -mr-1 inline-flex h-7 w-7 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 active:scale-[.95]"
+                  className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full text-white/55 transition hover:bg-white/10 hover:text-white active:scale-[.95]"
                 >
-                  <X size={15} />
+                  <X size={18} />
                 </button>
               </div>
-              {/* body */}
               <div className="flex flex-col gap-3 px-4 py-4 text-center">
-                <p className="text-sm text-gray-700">
-                  Share this link with your{" "}
-                  <span className="font-bold">friends!</span>
+                <p className="text-sm text-white/75">
+                  Send this link to start playing.
                 </p>
                 <button
                   onClick={copyLink}
-                  className="pointer-events-auto flex w-full items-center justify-center gap-2 rounded-lg bg-[#3ab453] py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-sm hover:bg-[#2fa046] active:scale-[.98]"
+                  className="pointer-events-auto flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-bold tracking-wide text-white shadow-sm transition hover:bg-emerald-500 active:scale-[.98]"
                 >
-                  {copied ? <Check size={15} /> : <Copy size={15} />}
-                  {copied ? "Link copied!" : "Copy link"}
+                  {copied ? <Check size={16} /> : <Copy size={16} />}
+                  {copied ? "Link copied!" : "Copy invite link"}
                 </button>
-                <div className="flex items-center gap-2">
-                  <span className="h-px flex-1 bg-gray-200" />
-                  <span className="text-xs font-semibold text-gray-400">OR</span>
-                  <span className="h-px flex-1 bg-gray-200" />
-                </div>
-                <p className="text-sm text-gray-700">
-                  Share the code{" "}
-                  <span className="font-mono font-bold tracking-widest text-emerald-600">{roomId.toUpperCase()}</span>
+                <p className="text-xs text-white/55">
+                  Room code{" "}
+                  <span className="ml-1 rounded bg-white/10 px-2 py-0.5 font-mono font-bold tracking-widest text-emerald-300">
+                    {roomId.toUpperCase()}
+                  </span>
                 </p>
               </div>
             </div>
@@ -544,9 +540,10 @@ function RoomInner({ roomId, name }: { roomId: string; name: string }) {
           isHost={isHost}
           myTurn={myTurn}
           error={error}
-          now={now}
+          now={myTurn ? now : 0}
           suppressActionBar={policy.showFloatingActions}
-          onRebuy={() => setOpenOverlay({ type: "rebuy" })}
+          onRebuy={onRebuy}
+          onQuickSit={firstOpenSeat !== null ? onQuickSit : undefined}
         />
 
         {openOverlay?.type === "sit" && (
@@ -575,26 +572,30 @@ function RoomInner({ roomId, name }: { roomId: string; name: string }) {
         )}
 
         {openOverlay?.type === "settings" && (
-          <SettingsModal
-            config={state.config}
-            send={send}
-            tourneyActive={!!state.tourney?.active}
-            handInProgress={state.phase === "hand" || state.phase === "runout" || state.phase === "showdown"}
-            settingsQueued={state.settingsQueued}
-            onClose={() => setOpenOverlay(null)}
-          />
+          <Suspense fallback={null}>
+            <SettingsModal
+              config={state.config}
+              send={send}
+              tourneyActive={!!state.tourney?.active}
+              handInProgress={state.phase === "hand" || state.phase === "runout" || state.phase === "showdown"}
+              settingsQueued={state.settingsQueued}
+              onClose={() => setOpenOverlay(null)}
+            />
+          </Suspense>
         )}
 
         {openOverlay?.type === "ledger" && (
-          <LedgerModal
-            roomId={roomId}
-            ledger={state.ledger}
-            stats={state.stats}
-            histories={histories}
-            log={state.log}
-            send={send}
-            onClose={() => setOpenOverlay(null)}
-          />
+          <Suspense fallback={null}>
+            <LedgerModal
+              roomId={roomId}
+              ledger={state.ledger}
+              stats={state.stats}
+              histories={histories}
+              log={state.log}
+              send={send}
+              onClose={() => setOpenOverlay(null)}
+            />
+          </Suspense>
         )}
 
         {openOverlay?.type === "more" && (
@@ -605,7 +606,11 @@ function RoomInner({ roomId, name }: { roomId: string; name: string }) {
           />
         )}
 
-        {openOverlay?.type === "help" && <HelpModal onClose={() => setOpenOverlay(null)} />}
+        {openOverlay?.type === "help" && (
+          <Suspense fallback={null}>
+            <HelpModal onClose={() => setOpenOverlay(null)} />
+          </Suspense>
+        )}
 
         {state.tourney?.finished && !resultsDismissed && (
           <TourneyResults tourney={state.tourney} onClose={() => setResultsDismissed(true)} />
@@ -625,7 +630,9 @@ function RoomInner({ roomId, name }: { roomId: string; name: string }) {
             </button>
           </div>
           <div className="min-h-0 flex-1">
-            <SidePanel state={state} send={send} />
+            <Suspense fallback={null}>
+              <SidePanel state={state} send={send} />
+            </Suspense>
           </div>
         </aside>
       )}
@@ -642,7 +649,7 @@ function RoomInner({ roomId, name }: { roomId: string; name: string }) {
               <button
                 onClick={() => setOpenOverlay(null)}
                 aria-label="Close chat"
-                className="rounded-md p-1 text-white/60 hover:bg-white/10 hover:text-white"
+                className="touch-target flex items-center justify-center rounded-md p-1 text-white/60 hover:bg-white/10 hover:text-white"
               >
                 <X size={18} />
               </button>

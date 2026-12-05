@@ -125,7 +125,7 @@ export function SettingsModal({
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`rounded-t-lg px-3 py-2 text-sm font-semibold capitalize ${
+              className={`min-h-[44px] rounded-t-lg px-3.5 py-2 text-sm font-semibold capitalize ${
                 tab === t ? "bg-white/10 text-white" : "text-white/50 hover:text-white"
               }`}
             >
@@ -190,9 +190,6 @@ export function SettingsModal({
             </div>
           ) : (
             <div className="space-y-1">
-              <p className="mb-2 rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
-                Every feature here is free — flip on anything, any game, no unlock.
-              </p>
               <Toggle label="Run It Twice" desc="Offer running the board twice on all-ins." checked={cfg.runItTwice} onChange={(b) => set("runItTwice", b)} />
               <Toggle label="Rabbit Hunt" desc="Let players reveal the undealt board after a hand." checked={cfg.rabbitHunt} onChange={(b) => set("rabbitHunt", b)} />
               <Toggle label="Live Straddle" desc="Allow an optional UTG straddle." checked={cfg.straddle} onChange={(b) => set("straddle", b)} />
@@ -215,10 +212,10 @@ export function SettingsModal({
         )}
 
         <div className="flex justify-end gap-2 border-t border-white/10 px-5 py-3">
-          <button onClick={onClose} className="rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600">
+          <button onClick={onClose} className="min-h-[44px] rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600">
             Cancel
           </button>
-          <button onClick={save} className="rounded-lg bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-600">
+          <button onClick={save} className="min-h-[44px] rounded-lg bg-emerald-600 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-500">
             {handInProgress ? "Queue for next hand" : "Save settings"}
           </button>
         </div>

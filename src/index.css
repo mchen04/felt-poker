@@ -25,6 +25,13 @@ body {
   box-sizing: border-box;
 }
 
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
 /* ── Mobile shell + safe areas (M1/M3) ──────────────────────────────────────
    Full-height shell: 100vh fallback for old WebKit, then 100dvh where supported
    so the pinned bottom dock tracks the Safari/Chrome toolbar instead of hiding
@@ -182,7 +189,6 @@ body {
    dark chrome; only shows for keyboard focus (:focus-visible), never on mouse. */
 a:focus-visible,
 button:focus-visible,
-input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [role="button"]:focus-visible,
